@@ -13,6 +13,8 @@ var newsRouter = require('./app_server/routes/news');
 var aboutRouter = require('./app_server/routes/about');
 var contactRouter = require('./app_server/routes/contact');
 var handlebars = require('hbs');
+// Bring in the database
+require('./app_server/models/db');
 
 var app = express();
 
