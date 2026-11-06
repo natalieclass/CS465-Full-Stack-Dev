@@ -91,6 +91,21 @@ export class EditTripComponent implements OnInit {
     }
   }
 
+  // Delete this trip, then go back to the trip list
+  public onDelete()
+  {
+    this.tripDataService.deleteTrip(this.editForm.value.code)
+    .subscribe({
+      next: (value: any) => {
+        console.log(value);
+        this.router.navigate(['']);
+      },
+      error: (error: any) => {
+        console.log('Error: ' + error);
+      }
+    })
+  }
+
   // get the form short name to access the form fields
   get f() { return this.editForm.controls; }
 }
