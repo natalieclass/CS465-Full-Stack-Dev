@@ -1,3 +1,5 @@
+var apiRouter = require('./app_api/routes/index');
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -14,7 +16,7 @@ var aboutRouter = require('./app_server/routes/about');
 var contactRouter = require('./app_server/routes/contact');
 var handlebars = require('hbs');
 // Bring in the database
-require('./app_server/models/db');
+require('./app_api/models/db');
 
 var app = express();
 
@@ -33,7 +35,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
-
+app.use('/api', apiRouter);
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/travel', travelRouter);
